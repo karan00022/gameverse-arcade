@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameVerse Arcade — 15 Mini Games</title>
+  <meta name="description" content="Play 15 classic arcade mini-games in one fast, free, retro-neon web arcade. Works on desktop and mobile with saved high scores.">
+  <meta name="theme-color" content="#171b42">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="badge">⭐ ULTIMATE ARCADE</span>
+        <div class="hero-actions">
+          <button id="soundToggle" class="btn btn-ghost" type="button" aria-pressed="true" title="Toggle arcade sound effects">
+            🔊 Sound On
+          </button>
+          <button id="resetScoresBtn" class="btn btn-ghost btn-danger-ghost" type="button" title="Reset saved arcade scores">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+      <h1><span class="logo-emoji" aria-hidden="true">🎮</span> GAMEVERSE</h1>
+      <p class="subtitle">15 Mini Games &bull; One Ultimate Arcade</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Arcade statistics">
+      <div class="stat-card">
+        <span class="stat-label">🏆 Total Score</span>
+        <strong class="stat-value" id="totalScore">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">🎯 Games</span>
+        <strong class="stat-value">15</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">🔥 Played</span>
+        <strong class="stat-value" id="gamesPlayed">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">⭐ High Score Game</span>
+        <strong class="stat-value stat-value-sm" id="topGame">—</strong>
+      </div>
+    </section>
+
+    <section id="arcadeView" aria-label="Choose a game">
+      <div class="section-bar">
+        <h2>Choose Your Game</h2>
+        <div class="filter-pills" role="tablist" aria-label="Filter games by category">
+          <button class="pill active" type="button" data-filter="all" role="tab" aria-selected="true">All (15)</button>
+          <button class="pill" type="button" data-filter="action" role="tab" aria-selected="false">Action</button>
+          <button class="pill" type="button" data-filter="classic" role="tab" aria-selected="false">Classic</button>
+          <button class="pill" type="button" data-filter="puzzle" role="tab" aria-selected="false">Puzzle</button>
+        </div>
+      </div>
+      <div class="grid" id="gameGrid"></div>
+    </section>
+
+    <section id="playArea" class="play-area hidden" aria-live="polite">
+      <div class="play-header">
+        <button id="backBtn" class="btn btn-secondary" type="button">⬅ Back to Arcade</button>
+        <div class="play-title-wrap">
+          <span id="gameEmoji" class="play-emoji" aria-hidden="true">🎮</span>
+          <h2 id="gameTitle">Game</h2>
+        </div>
+        <div class="play-hud">
+          <span class="hud-pill">Score: <b id="runScore">0</b></span>
+          <span class="hud-pill hud-best">Best: <b id="bestScore">0</b></span>
+        </div>
+      </div>
+
+      <div class="game-shell">
+        <div id="gameOutput" class="game-output"></div>
+        <div id="touchControls" class="touch-controls hidden"></div>
+        <div id="gameOverlay" class="game-overlay hidden">
+          <div class="overlay-card">
+            <div id="overlayEmoji" class="overlay-emoji">🏁</div>
+            <h3 id="overlayTitle">Game Over</h3>
+            <p id="overlayMessage"></p>
+            <div class="overlay-scores">
+              <div><span>Run</span><strong id="overlayScore">0</strong></div>
+              <div><span>Best</span><strong id="overlayBest">0</strong></div>
+            </div>
+            <div class="overlay-actions">
+              <button id="playAgainBtn" class="btn btn-primary" type="button">Play Again</button>
+              <button id="overlayBackBtn" class="btn btn-secondary" type="button">Back to Arcade</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="gameHint" class="game-hint"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>GameVerse Arcade &bull; Scores are saved automatically in your browser &bull; Desktop &amp; Mobile ready</p>
+  </footer>
+
+  <script src="games.js"></script>
+</body>
+</html>
